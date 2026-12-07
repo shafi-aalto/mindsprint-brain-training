@@ -82,6 +82,7 @@ extra.forEach(x=>add(x[0],x[2],x[3],x[4],x[5],x[6],x[1]));
 const stateKey='mindsprint-v1';let state={sessions:[],answers:0,correct:0,skill:{}};try{state={...state,...JSON.parse(localStorage.getItem(stateKey)||'{}')}}catch(e){}
 let mode='medium',pool=[],idx=0,score=0,chosen=null,results=[],started=0,questionStarted=0,questionDeadline=0,tick=null,activeCat=null,questionSeconds=90,finished=false;
 function persist(){localStorage.setItem(stateKey,JSON.stringify(state))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function page(id){['home','play','result','history'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===(id==='history'?'history':'home')))}
 function updateHome(){$('#attempts').textContent=state.sessions.length;$('#best').textContent=state.sessions.filter(s=>s.mode==='timed').length?Math.max(...state.sessions.filter(s=>s.mode==='timed').map(s=>s.score))+'/15':'—';$('#accuracy').textContent=state.answers?Math.round(state.correct/state.answers*100)+'%':'—';$('#solved').textContent=state.answers}
